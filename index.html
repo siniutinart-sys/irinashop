@@ -80,6 +80,132 @@
             overflow-x: hidden;
         }
 
+        /* ==================== SPLASH SCREEN ==================== */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(900px 700px at 20% 0%, #0a84ff 0%, transparent 55%),
+                radial-gradient(800px 600px at 100% 100%, #5e5ce6 0%, transparent 50%),
+                linear-gradient(160deg, #003d99 0%, #0060df 50%, #0a84ff 100%);
+            color: #fff;
+            transition: opacity 0.7s var(--ease-ios), visibility 0.7s;
+            overflow: hidden;
+        }
+
+        #splashScreen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            animation: floatBubble 14s ease-in-out infinite;
+        }
+        .splash-bubble:nth-child(1) { width: 260px; height: 260px; top: -60px; left: -60px; animation-delay: 0s; }
+        .splash-bubble:nth-child(2) { width: 180px; height: 180px; bottom: -40px; right: -40px; animation-delay: -3s; }
+        .splash-bubble:nth-child(3) { width: 120px; height: 120px; top: 40%; right: 12%; animation-delay: -6s; }
+        .splash-bubble:nth-child(4) { width: 90px; height: 90px; bottom: 22%; left: 10%; animation-delay: -9s; }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.08); }
+            66% { transform: translate(-20px, 20px) scale(0.94); }
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            animation: splashIn 0.9s var(--spring);
+        }
+
+        @keyframes splashIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.16);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: #fff;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            animation: logoPulse 2.4s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 20px 60px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.3); }
+            50% { transform: scale(1.06); box-shadow: 0 26px 70px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.4); }
+        }
+
+        .splash-title {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 36px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .splash-progress {
+            width: min(280px, 70vw);
+            height: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .splash-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #fff, #64b5ff);
+            border-radius: 6px;
+            transition: width 0.35s var(--ease-ios);
+            box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
+        }
+
+        .splash-loading-text {
+            font-size: 13px;
+            font-weight: 500;
+            opacity: 0.8;
+            min-height: 18px;
+            letter-spacing: 0.3px;
+        }
+
+        .splash-dots::after {
+            content: '';
+            animation: dots 1.4s steps(4, end) infinite;
+        }
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+
         /* ==================== ANIMATIONS ==================== */
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
@@ -204,7 +330,7 @@
             background: #fff;
         }
 
-        /* ==================== BUTTONS (ЧИСТЫЕ, ОДНОТОННЫЕ) ==================== */
+        /* ==================== BUTTONS ==================== */
         .btn {
             position: relative;
             padding: 14px 24px;
@@ -760,7 +886,7 @@
         .order-total { display: flex; justify-content: space-between; font-weight: 700; padding-top: 12px; margin-bottom: 16px; }
         .order-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-        /* ==================== ORDER PROGRESS (ИНТЕРЕСНЫЙ АКТИВНЫЙ) ==================== */
+        /* ==================== ORDER PROGRESS ==================== */
         .order-progress {
             display: flex;
             align-items: flex-start;
@@ -798,7 +924,6 @@
             flex-shrink: 0;
         }
 
-        /* Пройденный этап — сплошной тёмно-синий с галочкой */
         .progress-step.done .progress-step-circle {
             background: var(--primary-dark);
             border-color: var(--primary-dark);
@@ -806,7 +931,6 @@
             box-shadow: 0 4px 10px rgba(0, 96, 223, 0.3);
         }
 
-        /* АКТИВНЫЙ этап — кольцо с пульсацией + внутренняя точка */
         .progress-step.active .progress-step-circle {
             background: #fff;
             border: 3px solid var(--primary-dark);
@@ -819,7 +943,6 @@
             transform: scale(1.12);
         }
 
-        /* Внутренняя точка активного */
         .progress-step.active .progress-step-circle::after {
             content: '';
             position: absolute;
@@ -1230,73 +1353,21 @@
             .scroll-buttons { right: 12px; bottom: 100px; }
             .scroll-btn { width: 46px; height: 46px; font-size: 16px; }
 
-            /* Прогресс заказа на телефоне */
-            .order-progress {
-                margin: 18px 0 12px;
-                padding: 0;
-                gap: 0;
-            }
-
-            .progress-step {
-                flex: 1 1 0;
-                min-width: 0;
-                gap: 6px;
-            }
-
-            .progress-step-circle {
-                width: 30px;
-                height: 30px;
-                font-size: 12px;
-                border-width: 2px;
-            }
-
-            .progress-step.active .progress-step-circle {
-                transform: scale(1.1);
-                border-width: 3px;
-            }
-
-            .progress-step.active .progress-step-circle::after {
-                width: 10px;
-                height: 10px;
-            }
-
-            .progress-step-label {
-                font-size: 10px;
-                white-space: normal;
-                line-height: 1.2;
-                word-break: break-word;
-                max-width: 100%;
-            }
-
-            .progress-line {
-                margin-top: 13px;
-                min-width: 6px;
-            }
+            .order-progress { margin: 18px 0 12px; padding: 0; gap: 0; }
+            .progress-step { flex: 1 1 0; min-width: 0; gap: 6px; }
+            .progress-step-circle { width: 30px; height: 30px; font-size: 12px; border-width: 2px; }
+            .progress-step.active .progress-step-circle { transform: scale(1.1); border-width: 3px; }
+            .progress-step.active .progress-step-circle::after { width: 10px; height: 10px; }
+            .progress-step-label { font-size: 10px; white-space: normal; line-height: 1.2; word-break: break-word; max-width: 100%; }
+            .progress-line { margin-top: 13px; min-width: 6px; }
         }
 
         @media (max-width: 380px) {
-            .progress-step-circle {
-                width: 26px;
-                height: 26px;
-                font-size: 11px;
-            }
-
-            .progress-step.active .progress-step-circle {
-                transform: scale(1.08);
-            }
-
-            .progress-step.active .progress-step-circle::after {
-                width: 8px;
-                height: 8px;
-            }
-
-            .progress-step-label {
-                font-size: 9px;
-            }
-
-            .progress-line {
-                margin-top: 11px;
-            }
+            .progress-step-circle { width: 26px; height: 26px; font-size: 11px; }
+            .progress-step.active .progress-step-circle { transform: scale(1.08); }
+            .progress-step.active .progress-step-circle::after { width: 8px; height: 8px; }
+            .progress-step-label { font-size: 9px; }
+            .progress-line { margin-top: 11px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1308,6 +1379,27 @@
     </style>
 </head>
 <body>
+
+    <!-- ==================== SPLASH SCREEN ==================== -->
+    <div id="splashScreen">
+        <div class="splash-bubble"></div>
+        <div class="splash-bubble"></div>
+        <div class="splash-bubble"></div>
+        <div class="splash-bubble"></div>
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="splash-title">Восточный Базар</div>
+            <div class="splash-progress">
+                <div class="splash-progress-fill" id="splashProgressFill"></div>
+            </div>
+            <div class="splash-loading-text">
+                <span id="splashLoadingText">Загрузка</span><span class="splash-dots"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- Login Panel -->
     <div class="login-panel" id="loginPanel">
         <div class="login-card">
@@ -1648,6 +1740,54 @@
     <div class="notification-container" id="notificationContainer"></div>
 
     <script>
+        // ==================== SPLASH SCREEN ====================
+        (function() {
+            const splash = document.getElementById('splashScreen');
+            const fill = document.getElementById('splashProgressFill');
+            const loadingText = document.getElementById('splashLoadingText');
+            const texts = ['Загрузка товаров', 'Подключение', 'Почти готово'];
+            let progress = 0;
+            let textIndex = 0;
+            const startTime = Date.now();
+            const MIN_SPLASH_TIME = 1800;
+
+            function updateProgress(value) {
+                progress = Math.min(100, Math.max(0, value));
+                fill.style.width = progress + '%';
+                const idx = Math.min(Math.floor(progress / 34), texts.length - 1);
+                if (idx !== textIndex) {
+                    textIndex = idx;
+                    loadingText.textContent = texts[idx];
+                }
+            }
+
+            let rafId;
+            function animate() {
+                if (progress < 90) {
+                    updateProgress(progress + 0.8);
+                    rafId = requestAnimationFrame(animate);
+                }
+            }
+            rafId = requestAnimationFrame(animate);
+
+            window.__finishSplash = function() {
+                if (!document.getElementById('splashScreen')) return;
+                cancelAnimationFrame(rafId);
+                updateProgress(100);
+                const elapsed = Date.now() - startTime;
+                const delay = Math.max(0, MIN_SPLASH_TIME - elapsed);
+                setTimeout(() => {
+                    splash.classList.add('hidden');
+                    setTimeout(() => { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 800);
+                }, delay);
+            };
+
+            setTimeout(() => {
+                if (document.getElementById('splashScreen')) window.__finishSplash();
+            }, 8000);
+        })();
+
+        // ==================== FIREBASE ====================
         const firebaseConfig = {
             apiKey: "AIzaSyD5raYGkouHML1q2awhg82y9Y6M1GkbMT",
             authDomain: "vostochnyi-bazar.firebaseapp.com",
@@ -2958,8 +3098,6 @@
                     document.getElementById('adminLoginForm').classList.remove('hidden');
                 });
 
-                document.getElementById('visitorEnterBtn').addEventListener('click', () => this.loginAsVisitor());
-
                 document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
                     e.preventDefault();
                     const username = document.getElementById('adminUsername').value;
@@ -2967,10 +3105,18 @@
                     this.loginAsAdmin(username, password);
                 });
 
+                document.getElementById('visitorEnterBtn').addEventListener('click', () => {
+                    this.loginAsVisitor();
+                });
+
                 document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
 
                 document.getElementById('adminPanelToggle').addEventListener('click', () => {
-                    document.getElementById('adminPanel').classList.toggle('active');
+                    const panel = document.getElementById('adminPanel');
+                    panel.classList.toggle('active');
+                    if (panel.classList.contains('active')) {
+                        panel.scrollIntoView({ behavior: 'smooth' });
+                    }
                 });
 
                 document.getElementById('productForm').addEventListener('submit', (e) => this.handleProductSubmit(e));
@@ -2980,27 +3126,16 @@
                     document.getElementById('adminPanel').classList.remove('active');
                 });
 
-                document.querySelectorAll('.nav-item').forEach(item => {
-                    item.addEventListener('click', () => this.switchPage(item.dataset.page));
+                document.getElementById('searchInput').addEventListener('input', (e) => {
+                    state.currentSearchTerm = e.target.value;
+                    this.applyFilters();
                 });
 
                 document.getElementById('searchBtn').addEventListener('click', () => {
-                    this.performSearch(document.getElementById('searchInput').value.trim());
+                    this.performSearch(document.getElementById('searchInput').value);
                 });
 
                 document.getElementById('clearSearchBtn').addEventListener('click', () => this.clearSearch());
-
-                document.getElementById('searchInput').addEventListener('keypress', (e) => {
-                    if (e.key === 'Enter') this.performSearch(e.target.value.trim());
-                });
-
-                document.getElementById('searchInput').addEventListener('focus', () => {
-                    document.getElementById('quickSearchPanel').classList.remove('hidden');
-                });
-
-                document.getElementById('searchInput').addEventListener('blur', () => {
-                    setTimeout(() => document.getElementById('quickSearchPanel').classList.add('hidden'), 200);
-                });
 
                 document.querySelectorAll('.filter-tab').forEach(tab => {
                     tab.addEventListener('click', () => {
@@ -3011,161 +3146,84 @@
                     });
                 });
 
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.addEventListener('click', () => this.switchPage(nav.dataset.page));
+                });
+
                 document.getElementById('checkoutBtn').addEventListener('click', () => this.openStockCheck());
                 document.getElementById('copyOrderNumberBtn').addEventListener('click', () => this.copyOrderNumber());
 
+                document.getElementById('promoInput').addEventListener('input', (e) => {
+                    document.getElementById('applyPromoBtn').disabled = !e.target.value.trim();
+                });
+
+                document.getElementById('applyPromoBtn').addEventListener('click', () => {
+                    showNotification('Промокоды пока недоступны', 'info');
+                });
+
                 document.querySelectorAll('.modal-overlay').forEach(overlay => {
                     overlay.addEventListener('click', (e) => {
-                        if (e.target === overlay) {
-                            overlay.classList.remove('active');
-                            document.body.style.overflow = '';
-                        }
+                        if (e.target === overlay) this.closeModal(overlay.id);
                     });
                 });
 
                 document.addEventListener('keydown', (e) => {
                     if (e.key === 'Escape') {
-                        document.querySelectorAll('.modal-overlay.active').forEach(m => {
-                            m.classList.remove('active');
-                            document.body.style.overflow = '';
-                        });
+                        document.querySelectorAll('.modal-overlay.active').forEach(m => this.closeModal(m.id));
                     }
-                });
-            },
-
-            setupQuickSearch() {
-                const panel = document.getElementById('quickSearchPanel');
-                panel.innerHTML = QUICK_SEARCH_TERMS.map(term => {
-                    const isNew = term === 'СВЕКЛА';
-                    return `<button class="quick-search-btn ${isNew ? 'new' : ''}" data-term="${term}">${term}</button>`;
-                }).join('');
-
-                panel.querySelectorAll('.quick-search-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const term = btn.dataset.term;
-                        document.getElementById('searchInput').value = term;
-                        this.performSearch(term);
-                        panel.classList.add('hidden');
-                    });
                 });
             },
 
             loadProducts() {
                 const cached = loadProductsCache();
                 if (cached && cached.length > 0) {
-                    state.products = cached.map(p => ({ ...p }));
-                    state.productsLoaded = true;
+                    state.products = cached;
                     this.applyFilters();
-                    this.updateCartBadge();
+                    if (window.__finishSplash) window.__finishSplash();
                 }
 
-                database.ref('products').once('value')
-                    .then(snapshot => {
-                        const data = snapshot.val();
-                        const products = [];
-
-                        if (data) {
-                            const existingSkus = collectSkus(Object.values(data));
-                            const updates = {};
-
-                            Object.keys(data).forEach(key => {
-                                const product = { ...data[key], firebaseKey: key };
-
-                                if (!product.sku) {
-                                    product.sku = generateSku(existingSkus);
-                                    existingSkus.add(product.sku);
-                                    updates['products/' + key + '/sku'] = product.sku;
-                                }
-
-                                if (product.quantity !== null && product.quantity > 0 && product.status === 'out-of-stock') {
-                                    updates['products/' + key + '/status'] = 'in-stock';
-                                }
-
-                                products.push(product);
-                            });
-
-                            if (Object.keys(updates).length > 0) {
-                                database.ref().update(updates);
-                            }
-                        }
-
-                        state.products = products;
-                        state.productsLoaded = true;
-
-                        saveProductsCache(products);
-
-                        if (products.length === 0) {
-                            this.addDemoProducts();
-                        } else {
-                            this.applyFilters();
-                            this.updateCartBadge();
-                        }
-
-                        this.subscribeToProductChanges();
-                    })
-                    .catch(() => {
-                        if (!state.productsLoaded) {
-                            showNotification('Не удалось загрузить товары', 'error');
-                        }
-                    });
-            },
-
-            subscribeToProductChanges() {
-                if (this._productsSubscribed) return;
-                this._productsSubscribed = true;
-
-                let firstEvent = true;
-
                 database.ref('products').on('value', snapshot => {
-                    if (firstEvent) {
-                        firstEvent = false;
-                        return;
-                    }
-
                     const data = snapshot.val();
                     const products = [];
-
                     if (data) {
                         Object.keys(data).forEach(key => {
-                            products.push({ ...data[key], firebaseKey: key });
+                            products.push({ firebaseKey: key, ...data[key] });
                         });
                     }
-
                     state.products = products;
+                    state.productsLoaded = true;
                     saveProductsCache(products);
                     this.applyFilters();
-                    this.updateCartBadge();
+                    if (window.__finishSplash) window.__finishSplash();
+                }, error => {
+                    console.error('Firebase error:', error);
+                    if (window.__finishSplash) window.__finishSplash();
                 });
             },
 
-            addDemoProducts() {
-                const demoProducts = [
-                    { name: "СВЕКЛА", price: 60, description: "Свежая столовая свёкла", status: "in-stock", quantity: 20 },
-                    { name: "Укоренитель 50мл", price: 270, description: "10 капель на 1 литр воды", status: "in-stock", quantity: 15 },
-                    { name: "Симпл димпл", price: 100, description: "Антистресс-игрушка", status: "preorder", quantity: 2 },
-                    { name: "Умные часы Xiaomi", price: 2999, description: "Умные часы с отслеживанием активности", status: "in-transit", quantity: 8 },
-                    { name: "Огурцы #8", price: 150, description: "Свежие огурцы", status: "in-stock", quantity: 3 },
-                    { name: "Морковь", price: 45, description: "Свежая морковь", status: "in-stock", quantity: 25 },
-                    { name: "Вигна", price: 120, description: "Спаржевая фасоль", status: "in-stock", quantity: 15 }
-                ];
+            setupQuickSearch() {
+                const panel = document.getElementById('quickSearchPanel');
+                panel.innerHTML = QUICK_SEARCH_TERMS.map(term =>
+                    `<button class="quick-search-btn" data-term="${term}">${term}</button>`
+                ).join('');
+                panel.classList.remove('hidden');
 
-                const existingSkus = new Set();
-                const updates = {};
-
-                demoProducts.forEach((product, i) => {
-                    product.image = `https://via.placeholder.com/300x220/3399ff/ffffff?text=${encodeURIComponent(product.name)}`;
-                    product.createdAt = new Date().toLocaleDateString('ru-RU');
-                    product.sku = generateSku(existingSkus);
-                    existingSkus.add(product.sku);
-                    updates['products/' + 'demo_' + Date.now() + '_' + i] = product;
+                panel.addEventListener('click', (e) => {
+                    const btn = e.target.closest('.quick-search-btn');
+                    if (!btn) return;
+                    const term = btn.dataset.term;
+                    document.getElementById('searchInput').value = term;
+                    this.performSearch(term);
                 });
-
-                database.ref().update(updates);
             }
         };
 
+        document.addEventListener('DOMContentLoaded', () => {
+            app.init();
+            window.app = app;
+        });
+
         window.app = app;
-        document.addEventListener('DOMContentLoaded', () => app.init());
     </script>
 </body>
 </html>
