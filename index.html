@@ -73,7 +73,7 @@
                 linear-gradient(160deg, #eef6ff 0%, #e4f0ff 45%, #dbeaff 100%);
             background-attachment: fixed;
             min-height: 100vh;
-            padding-bottom: 110px;
+            padding-bottom: 130px;
             color: var(--gray-800);
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
@@ -356,8 +356,8 @@
             flex-wrap: wrap;
         }
 
-        /* ==================== CATALOG HEADER ==================== */
-        .catalog-header {
+        /* ==================== CATALOG HEADER & SEARCH PAGE ==================== */
+        .catalog-header, .search-page-header {
             position: relative;
             background: var(--glass-bg);
             -webkit-backdrop-filter: var(--glass-blur);
@@ -391,7 +391,7 @@
 
         .search-actions { display: flex; gap: 12px; margin-bottom: 16px; }
 
-        /* Quick Search — показывается только при фокусе */
+        /* Quick Search */
         .quick-search {
             display: none;
             flex-wrap: wrap;
@@ -404,9 +404,7 @@
             animation: slideDown 0.3s var(--ease-ios);
         }
 
-        .quick-search.visible {
-            display: flex;
-        }
+        .quick-search.visible { display: flex; }
 
         .quick-search-btn {
             padding: 8px 16px;
@@ -420,17 +418,7 @@
             transition: all 0.25s var(--spring);
         }
 
-        .quick-search-btn:hover {
-            background: var(--primary);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .quick-search-btn.new {
-            background: var(--warning);
-            color: #fff;
-            animation: pulse 2.4s ease-in-out infinite;
-        }
+        .quick-search-btn:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
 
         .filter-stats {
             background: var(--primary);
@@ -494,10 +482,8 @@
             border: 1px solid var(--glass-border);
         }
 
-        .product-card:hover {
-            transform: translateY(-6px) scale(1.01);
-            box-shadow: var(--glass-shadow-lg);
-        }
+        .product-card:hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--glass-shadow-lg); }
+        .product-card.highlight { outline: 3px solid var(--primary); outline-offset: 2px; }
 
         .product-badge {
             position: absolute;
@@ -525,13 +511,7 @@
             overflow: hidden;
         }
 
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s var(--ease-ios);
-        }
-
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-ios); }
         .product-image:hover img { transform: scale(1.06); }
 
         .product-content { padding: 20px; }
@@ -843,14 +823,8 @@
             transition: color 0.3s var(--ease-ios);
         }
 
-        .progress-step.active .progress-step-label {
-            color: var(--primary-dark);
-            font-weight: 800;
-        }
-
-        .progress-step.done .progress-step-label {
-            color: var(--primary-dark);
-        }
+        .progress-step.active .progress-step-label { color: var(--primary-dark); font-weight: 800; }
+        .progress-step.done .progress-step-label { color: var(--primary-dark); }
 
         .progress-line {
             flex: 1 1 0;
@@ -862,9 +836,7 @@
             min-width: 8px;
         }
 
-        .progress-line.done {
-            background: var(--primary-dark);
-        }
+        .progress-line.done { background: var(--primary-dark); }
 
         /* ==================== MODALS ==================== */
         .modal-overlay {
@@ -981,62 +953,158 @@
         .success-icon { font-size: 64px; color: var(--success); margin-bottom: 20px; filter: drop-shadow(0 8px 22px rgba(48,209,88,0.4)); }
         .order-number-large { font-size: 36px; font-weight: 800; color: var(--primary); margin: 16px 0; }
 
-        /* ==================== BOTTOM NAVIGATION — iOS 26 Liquid Glass ==================== */
-        .bottom-nav {
+        /* ==================== SPLASH ==================== */
+        #splashScreen {
             position: fixed;
-            bottom: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(255, 255, 255, 0.45);
-            -webkit-backdrop-filter: saturate(180%) blur(24px);
-            backdrop-filter: saturate(180%) blur(24px);
-            border-radius: 40px;
-            padding: 8px 10px;
+            inset: 0;
+            z-index: 99999;
             display: flex;
-            gap: 2px;
-            box-shadow:
-                0 12px 40px rgba(15, 23, 42, 0.15),
-                0 2px 8px rgba(15, 23, 42, 0.06),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6),
-                inset 0 -1px 0 rgba(0, 0, 0, 0.04);
-            z-index: 1000;
-            min-width: 320px;
-            max-width: 90vw;
-            border: 1px solid rgba(255, 255, 255, 0.6);
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(160deg, #eef6ff 0%, #e4f0ff 45%, #dbeaff 100%);
+            transition: opacity 0.6s var(--ease-ios);
         }
 
-        .nav-item {
+        #splashScreen.hidden { opacity: 0; pointer-events: none; }
+
+        .splash-content { text-align: center; position: relative; z-index: 1; }
+
+        .splash-logo {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 30px rgba(10,132,255,0.4));
+            animation: floatIn 0.8s var(--spring);
+        }
+
+        .splash-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .splash-progress {
+            width: 220px;
+            height: 6px;
+            background: rgba(10,132,255,0.15);
+            border-radius: 999px;
+            margin: 0 auto 16px;
+            overflow: hidden;
+        }
+
+        .splash-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            transition: width 0.3s var(--ease-ios);
+        }
+
+        .splash-loading-text { font-size: 14px; font-weight: 600; color: var(--gray-500); }
+        .splash-dots::after { content: '...'; animation: pulse 1.4s ease-in-out infinite; }
+
+        .splash-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(10,132,255,0.08);
+            animation: floatBubble 6s ease-in-out infinite;
+        }
+
+        .splash-bubble:nth-child(1) { width: 120px; height: 120px; top: 15%; left: 12%; }
+        .splash-bubble:nth-child(2) { width: 80px; height: 80px; top: 70%; left: 75%; animation-delay: 1s; }
+        .splash-bubble:nth-child(3) { width: 160px; height: 160px; top: 55%; left: 10%; animation-delay: 2s; }
+        .splash-bubble:nth-child(4) { width: 100px; height: 100px; top: 20%; right: 15%; animation-delay: 0.5s; }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+        }
+
+        /* ==================== NEW BOTTOM DOCK (Liquid Glass) ==================== */
+        .bottom-dock {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 18px;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 0 16px;
+        }
+
+        .glass-bar {
             position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 66px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.15),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            padding: 5px;
+            touch-action: none;
+            cursor: grab;
+        }
+
+        .glass-bar:active { cursor: grabbing; }
+
+        .glass-lens {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
+            width: calc(25% - 2.5px);
+            border-radius: 999px;
+            background: linear-gradient(150deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.18) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 6px 16px rgba(0, 0, 0, 0.14),
+                inset 0 2px 3px rgba(255, 255, 255, 1);
+            pointer-events: none;
+            z-index: 1;
+            transition: transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1);
+        }
+
+        .glass-bar[data-count="3"] .glass-lens { width: calc(33.333% - 3.333px); }
+        .glass-bar[data-count="4"] .glass-lens { width: calc(25% - 2.5px); }
+
+        .nav-btn {
+            position: relative;
+            z-index: 2;
             flex: 1;
+            height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 8px 6px;
+            gap: 3px;
+            color: rgba(20, 20, 28, 0.72);
+            transition: color 0.2s ease, transform 0.25s ease;
             border: none;
             background: transparent;
-            border-radius: 32px;
             cursor: pointer;
-            transition: color 0.3s var(--ease-ios), background 0.3s var(--ease-ios);
-            min-height: 52px;
-            color: var(--gray-500);
         }
 
-        .nav-item.active {
-            color: var(--primary);
-            background: rgba(255, 255, 255, 0.55);
-            box-shadow:
-                0 2px 8px rgba(0, 0, 0, 0.06),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
+        .nav-btn.active { color: #007AFF; transform: scale(1.12); }
+        .nav-btn i { font-size: 20px; }
+        .nav-btn span { font-size: 10px; font-weight: 700; }
 
-        .nav-icon { font-size: 20px; margin-bottom: 2px; position: relative; }
-        .nav-label { font-size: 11px; font-weight: 600; position: relative; }
-
-        .nav-badge {
+        .nav-btn .nav-badge {
             position: absolute;
-            top: -2px;
-            right: -6px;
+            top: 4px;
+            right: 12px;
             background: var(--danger);
             color: #fff;
             border-radius: 10px;
@@ -1047,13 +1115,38 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
+            padding: 0 5px;
         }
 
-        /* ==================== SCROLL BUTTONS — Glass ==================== */
+        .search-btn {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.32);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.15),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+            font-size: 22px;
+            transition: transform 0.25s var(--spring), background 0.2s var(--ease-ios);
+        }
+
+        .search-btn:active { transform: scale(0.92); }
+        .search-btn:hover { background: rgba(255, 255, 255, 0.5); }
+
+        /* ==================== SCROLL BUTTONS ==================== */
         .scroll-buttons {
             position: fixed;
             right: 18px;
-            bottom: 110px;
+            bottom: 130px;
             display: flex;
             flex-direction: column;
             gap: 10px;
@@ -1226,14 +1319,18 @@
             .admin-form-grid { grid-template-columns: 1fr; }
             .admin-form-full, .admin-form-actions { grid-column: span 1; }
             .product-grid { grid-template-columns: 1fr; }
-            .bottom-nav { min-width: 280px; }
             .cart-item { flex-wrap: wrap; }
             .cart-item-details { flex-direction: column; align-items: flex-start; width: 100%; }
             .price-breakdown { flex-direction: column; gap: 4px; }
             .modal { max-width: 100%; margin: 16px; }
             .notification-container { left: 16px; right: 16px; max-width: none; }
-            .scroll-buttons { right: 12px; bottom: 100px; }
+            .scroll-buttons { right: 12px; bottom: 120px; }
             .scroll-btn { width: 44px; height: 44px; font-size: 15px; }
+            .bottom-dock { gap: 8px; padding: 0 12px; }
+            .glass-bar { max-width: 260px; height: 60px; }
+            .search-btn { width: 60px; height: 60px; font-size: 20px; }
+            .nav-btn i { font-size: 18px; }
+            .nav-btn span { font-size: 9px; }
 
             .order-progress { margin: 18px 0 12px; padding: 0; gap: 0; }
             .progress-step { flex: 1 1 0; min-width: 0; gap: 6px; }
@@ -1397,6 +1494,7 @@
                 </form>
             </div>
 
+            <!-- Каталог -->
             <div class="page active" id="catalogPage">
                 <div class="catalog-header">
                     <div class="search-wrapper">
@@ -1438,28 +1536,40 @@
                     </div>
                 </div>
 
-                <div class="product-grid" id="productGrid">
-                    <div class="skeleton-card">
-                        <div class="skeleton-img"></div>
-                        <div class="skeleton-line" style="width: 70%;"></div>
-                        <div class="skeleton-line" style="width: 90%;"></div>
-                        <div class="skeleton-line" style="width: 40%;"></div>
-                    </div>
-                    <div class="skeleton-card">
-                        <div class="skeleton-img"></div>
-                        <div class="skeleton-line" style="width: 60%;"></div>
-                        <div class="skeleton-line" style="width: 85%;"></div>
-                        <div class="skeleton-line" style="width: 35%;"></div>
-                    </div>
-                    <div class="skeleton-card">
-                        <div class="skeleton-img"></div>
-                        <div class="skeleton-line" style="width: 75%;"></div>
-                        <div class="skeleton-line" style="width: 80%;"></div>
-                        <div class="skeleton-line" style="width: 45%;"></div>
-                    </div>
-                </div>
+                <div class="product-grid" id="productGrid"></div>
             </div>
 
+            <!-- Новая страница поиска -->
+            <div class="page" id="searchPage">
+                <div class="search-page-header">
+                    <h2 style="margin-bottom: 20px; color: var(--primary); font-size: 24px; font-weight: 800;">
+                        <i class="fas fa-search"></i> Поиск по каталогу
+                    </h2>
+                    <div class="search-wrapper">
+                        <input type="text" class="search-input" id="newSearchInput" placeholder="Введите название или артикул..." autocomplete="off">
+                    </div>
+
+                    <div class="search-actions">
+                        <button class="btn btn-outline flex-1" id="newClearSearchBtn">
+                            <i class="fas fa-times"></i> Очистить
+                        </button>
+                        <button class="btn btn-primary flex-1" id="newSearchBtn">
+                            <i class="fas fa-search"></i> Найти
+                        </button>
+                    </div>
+
+                    <div class="quick-search" id="newQuickSearchPanel"></div>
+
+                    <div class="filter-stats hidden" id="newFilterStats" style="margin-top: 16px;">
+                        <i class="fas fa-chart-bar"></i>
+                        Найдено товаров: <span id="newFilterStatsCount">0</span>
+                    </div>
+                </div>
+                
+                <div class="product-grid" id="newSearchGrid"></div>
+            </div>
+
+            <!-- Корзина -->
             <div class="page" id="cartPage">
                 <h2 style="margin-bottom: 20px; color: var(--primary);">
                     <i class="fas fa-shopping-cart"></i> Корзина
@@ -1491,6 +1601,7 @@
                 </div>
             </div>
 
+            <!-- Мои заказы -->
             <div class="page" id="ordersPage">
                 <h2 style="margin-bottom: 20px; color: var(--primary);">
                     <i class="fas fa-clipboard-list"></i> Мои заказы
@@ -1498,6 +1609,7 @@
                 <div id="userOrdersContainer"></div>
             </div>
 
+            <!-- Все заказы (Админ) -->
             <div class="page" id="adminOrdersPage">
                 <h2 style="margin-bottom: 20px; color: var(--primary);">
                     <i class="fas fa-tasks"></i> Все заказы
@@ -1507,24 +1619,33 @@
         </div>
     </div>
 
-    <div class="bottom-nav hidden" id="bottomNav">
-        <button class="nav-item active" data-page="catalog">
-            <i class="fas fa-boxes nav-icon"></i>
-            <span class="nav-label">Каталог</span>
-        </button>
-        <button class="nav-item" data-page="cart">
-            <i class="fas fa-shopping-cart nav-icon"></i>
-            <span class="nav-label">Корзина</span>
-            <span class="nav-badge hidden" id="cartBadge">0</span>
-        </button>
-        <button class="nav-item" data-page="orders">
-            <i class="fas fa-clipboard-list nav-icon"></i>
-            <span class="nav-label">Заказы</span>
-        </button>
-        <button class="nav-item hidden" data-page="adminOrders" id="adminOrdersNav">
-            <i class="fas fa-tasks nav-icon"></i>
-            <span class="nav-label">Все заказы</span>
-        </button>
+    <!-- ==================== NEW BOTTOM DOCK ==================== -->
+    <div class="bottom-dock hidden" id="bottomDock">
+        <div class="glass-bar" id="glassBar" data-count="4">
+            <div class="glass-lens" id="glassLens"></div>
+
+            <button class="nav-btn active" data-page="catalog">
+                <i class="fas fa-box"></i>
+                <span>Каталог</span>
+            </button>
+            <button class="nav-btn" data-page="cart">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Корзина</span>
+                <span class="nav-badge hidden" id="cartBadge">0</span>
+            </button>
+            <button class="nav-btn" data-page="orders">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Заказы</span>
+            </button>
+            <button class="nav-btn hidden" data-page="adminOrders" id="adminOrdersNav">
+                <i class="fas fa-tasks"></i>
+                <span>Все заказы</span>
+            </button>
+        </div>
+
+        <div class="search-btn" id="globalSearchBtn">
+            <i class="fas fa-search"></i>
+        </div>
     </div>
 
     <div class="scroll-buttons" id="scrollButtons">
@@ -1536,6 +1657,7 @@
         </button>
     </div>
 
+    <!-- ==================== MODALS ==================== -->
     <div class="modal-overlay" id="statusModal">
         <div class="modal">
             <div class="modal-header">
@@ -1784,11 +1906,13 @@
         function updateCartBadge() {
             const total = state.cart.reduce((sum, item) => sum + item.quantity, 0);
             const badge = document.getElementById('cartBadge');
-            if (total > 0) {
-                badge.textContent = total;
-                badge.classList.remove('hidden');
-            } else {
-                badge.classList.add('hidden');
+            if (badge) {
+                if (total > 0) {
+                    badge.textContent = total;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
             }
         }
 
@@ -1910,8 +2034,9 @@
             return html;
         }
 
-        function renderProducts(productsToRender) {
-            const grid = document.getElementById('productGrid');
+        function renderProducts(productsToRender, gridId = 'productGrid') {
+            const grid = document.getElementById(gridId);
+            if (!grid) return;
 
             if (productsToRender.length === 0) {
                 grid.innerHTML = `
@@ -2295,14 +2420,121 @@
             }).join('');
         }
 
-        const app = {
-            switchPage(page) {
-                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-                document.getElementById(page + 'Page').classList.add('active');
+        // ==================== LIQUID GLASS MENU LOGIC ====================
+        const glassBar = document.getElementById('glassBar');
+        const glassLens = document.getElementById('glassLens');
+        const navBtns = document.querySelectorAll('#glassBar .nav-btn');
+        
+        let menuActiveIdx = 0;
+        let isMenuDown = false;
+        let menuDragged = false;
+        let menuStartX = 0;
+        let menuCurrentX = 0;
+        let menuStartLensX = 0;
 
-                document.querySelectorAll('.nav-item').forEach(nav => {
-                    nav.classList.toggle('active', nav.dataset.page === page);
+        function getMenuStep() {
+            const visibleBtns = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)');
+            return (glassBar.clientWidth - 10) / visibleBtns.length;
+        }
+
+        function updateMenuLens(index, animate) {
+            const visibleBtns = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+            if (index < 0 || index >= visibleBtns.length) return;
+            
+            menuCurrentX = index * getMenuStep();
+            glassLens.style.transition = animate ? 'transform 0.35s cubic-bezier(0.22, 1.2, 0.36, 1)' : 'none';
+            glassLens.style.transform = `translateX(${menuCurrentX}px)`;
+            
+            visibleBtns.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            menuActiveIdx = index;
+            
+            const pageId = visibleBtns[index].dataset.page;
+            app.switchPage(pageId, false); // false = don't update menu (already updated)
+        }
+
+        function onMenuStart(x) {
+            isMenuDown = true;
+            menuDragged = false;
+            menuStartX = x;
+            menuStartLensX = menuCurrentX;
+        }
+
+        function onMenuMove(x) {
+            if (!isMenuDown) return;
+            const dx = x - menuStartX;
+            if (Math.abs(dx) > 4) menuDragged = true;
+            
+            if (menuDragged) {
+                const step = getMenuStep();
+                const visibleBtns = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length;
+                menuCurrentX = Math.max(0, Math.min(step * (visibleBtns - 1), menuStartLensX + dx));
+                
+                glassLens.style.transition = 'none';
+                glassLens.style.transform = `translateX(${menuCurrentX}px) scale(1.06)`;
+                
+                const newIdx = Math.round(menuCurrentX / step);
+                const btns = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+                btns.forEach((btn, i) => {
+                    btn.classList.toggle('active', i === newIdx);
                 });
+            }
+        }
+
+        function onMenuEnd(x) {
+            if (!isMenuDown) return;
+            isMenuDown = false;
+            
+            if (menuDragged) {
+                const step = getMenuStep();
+                const targetIdx = Math.max(0, Math.min(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length - 1, Math.round(menuCurrentX / step)));
+                updateMenuLens(targetIdx, true);
+            } else {
+                const rect = glassBar.getBoundingClientRect();
+                const step = getMenuStep();
+                const targetIdx = Math.floor((x - rect.left - 5) / step);
+                const maxIdx = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length - 1;
+                updateMenuLens(Math.max(0, Math.min(maxIdx, targetIdx)), true);
+            }
+        }
+
+        if (glassBar) {
+            glassBar.addEventListener('mousedown', e => { e.preventDefault(); onMenuStart(e.clientX); });
+            window.addEventListener('mousemove', e => onMenuMove(e.clientX));
+            window.addEventListener('mouseup', e => onMenuEnd(e.clientX));
+
+            glassBar.addEventListener('touchstart', e => { onMenuStart(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchmove', e => onMenuMove(e.touches[0].clientX), { passive: true });
+            window.addEventListener('touchend', e => { onMenuEnd(e.changedTouches[0].clientX); });
+
+            // Обработка прямых кликов по кнопкам (если не было драга)
+            navBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (menuDragged) return;
+                    const visibleBtns = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+                    const idx = visibleBtns.indexOf(btn);
+                    if (idx !== -1) {
+                        updateMenuLens(idx, true);
+                    }
+                });
+            });
+        }
+
+        // ==================== APP ====================
+        const app = {
+            switchPage(page, updateMenu = true) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const targetPage = document.getElementById(page + 'Page');
+                if (targetPage) targetPage.classList.add('active');
+
+                if (updateMenu) {
+                    const visibleBtns = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+                    const idx = visibleBtns.findIndex(btn => btn.dataset.page === page);
+                    if (idx !== -1) {
+                        updateMenuLens(idx, true);
+                    }
+                }
 
                 state.currentPage = page;
 
@@ -2310,6 +2542,9 @@
                 else if (page === 'orders') this.loadUserOrders();
                 else if (page === 'adminOrders') this.loadAdminOrders();
                 else if (page === 'catalog') this.applyFilters();
+                else if (page === 'search') {
+                    document.getElementById('newSearchInput').focus();
+                }
 
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             },
@@ -2907,219 +3142,277 @@
             showLoginPanel() {
                 document.getElementById('loginPanel').style.display = 'flex';
                 document.getElementById('mainApp').classList.add('hidden');
-                document.getElementById('bottomNav').classList.add('hidden');
+                document.getElementById('bottomDock').classList.add('hidden');
             },
 
             showMainApp() {
                 document.getElementById('loginPanel').style.display = 'none';
                 document.getElementById('mainApp').classList.remove('hidden');
-                document.getElementById('bottomNav').classList.remove('hidden');
+                document.getElementById('bottomDock').classList.remove('hidden');
 
                 document.getElementById('displayUserName').textContent = state.isAdmin ? 'Администратор' : 'Гость';
-
-                const adminToggle = document.getElementById('adminPanelToggle');
+                document.getElementById('adminPanelToggle').classList.toggle('hidden', !state.isAdmin);
+                
+                // Обновляем меню админа
                 const adminOrdersNav = document.getElementById('adminOrdersNav');
-
-                if (state.isAdmin) {
-                    adminToggle.classList.remove('hidden');
-                    adminOrdersNav.classList.remove('hidden');
-                } else {
-                    adminToggle.classList.add('hidden');
-                    adminOrdersNav.classList.add('hidden');
+                if (adminOrdersNav) {
+                    adminOrdersNav.classList.toggle('hidden', !state.isAdmin);
+                    glassBar.dataset.count = state.isAdmin ? "4" : "3";
                 }
-            },
 
-            setupScrollButtons() {
-                const topBtn = document.getElementById('scrollTopBtn');
-                const bottomBtn = document.getElementById('scrollBottomBtn');
+                // Сброс меню в начальное состояние
+                setTimeout(() => updateMenuLens(0, false), 100);
 
-                const updateVisibility = () => {
-                    const scrollY = window.scrollY || document.documentElement.scrollTop;
-                    const docHeight = document.documentElement.scrollHeight;
-                    const winHeight = window.innerHeight;
-                    const nearBottom = scrollY + winHeight >= docHeight - 200;
-
-                    if (scrollY > 250) topBtn.classList.add('visible');
-                    else topBtn.classList.remove('visible');
-
-                    if (!nearBottom && docHeight > winHeight + 200) bottomBtn.classList.add('visible');
-                    else bottomBtn.classList.remove('visible');
-                };
-
-                window.addEventListener('scroll', updateVisibility, { passive: true });
-                window.addEventListener('resize', updateVisibility);
-                setTimeout(updateVisibility, 300);
-
-                topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-                bottomBtn.addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }));
-            },
-
-            init() {
-                this.setupEventListeners();
-                this.setupStatusModal();
-                this.setupQuickSearch();
-                this.setupScrollButtons();
+                this.switchPage('catalog', false);
                 this.loadProducts();
                 this.updateCartBadge();
-
-                if (state.isLoggedIn) {
-                    this.showMainApp();
-                }
-            },
-
-            setupEventListeners() {
-                document.getElementById('visitorTab').addEventListener('click', () => {
-                    document.getElementById('visitorTab').classList.add('active');
-                    document.getElementById('adminTab').classList.remove('active');
-                    document.getElementById('adminLoginForm').classList.add('hidden');
-                });
-
-                document.getElementById('adminTab').addEventListener('click', () => {
-                    document.getElementById('adminTab').classList.add('active');
-                    document.getElementById('visitorTab').classList.remove('active');
-                    document.getElementById('adminLoginForm').classList.remove('hidden');
-                });
-
-                document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    const username = document.getElementById('adminUsername').value;
-                    const password = document.getElementById('adminPassword').value;
-                    this.loginAsAdmin(username, password);
-                });
-
-                document.getElementById('visitorEnterBtn').addEventListener('click', () => {
-                    this.loginAsVisitor();
-                });
-
-                document.getElementById('logoutBtn').addEventListener('click', () => this.logout());
-
-                document.getElementById('adminPanelToggle').addEventListener('click', () => {
-                    const panel = document.getElementById('adminPanel');
-                    panel.classList.toggle('active');
-                    if (panel.classList.contains('active')) {
-                        panel.scrollIntoView({ behavior: 'smooth' });
-                    }
-                });
-
-                document.getElementById('productForm').addEventListener('submit', (e) => this.handleProductSubmit(e));
-                document.getElementById('clearFormBtn').addEventListener('click', () => this.resetProductForm());
-                document.getElementById('cancelEditBtn').addEventListener('click', () => {
-                    this.resetProductForm();
-                    document.getElementById('adminPanel').classList.remove('active');
-                });
-
-                document.getElementById('searchInput').addEventListener('input', (e) => {
-                    state.currentSearchTerm = e.target.value;
-                    this.applyFilters();
-                });
-
-                // Quick search — показываем только при фокусе
-                const searchInput = document.getElementById('searchInput');
-                const quickSearchPanel = document.getElementById('quickSearchPanel');
-
-                searchInput.addEventListener('focus', () => {
-                    quickSearchPanel.classList.add('visible');
-                });
-
-                searchInput.addEventListener('blur', () => {
-                    // Небольшая задержка, чтобы клик по кнопке успел сработать
-                    setTimeout(() => {
-                        quickSearchPanel.classList.remove('visible');
-                    }, 200);
-                });
-
-                document.getElementById('searchBtn').addEventListener('click', () => {
-                    this.performSearch(document.getElementById('searchInput').value);
-                });
-
-                document.getElementById('clearSearchBtn').addEventListener('click', () => this.clearSearch());
-
-                document.querySelectorAll('.filter-tab').forEach(tab => {
-                    tab.addEventListener('click', () => {
-                        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-                        tab.classList.add('active');
-                        state.currentFilter = tab.dataset.filter;
-                        this.applyFilters();
-                    });
-                });
-
-                document.querySelectorAll('.nav-item').forEach(nav => {
-                    nav.addEventListener('click', () => this.switchPage(nav.dataset.page));
-                });
-
-                document.getElementById('checkoutBtn').addEventListener('click', () => this.openStockCheck());
-                document.getElementById('copyOrderNumberBtn').addEventListener('click', () => this.copyOrderNumber());
-
-                document.getElementById('promoInput').addEventListener('input', (e) => {
-                    document.getElementById('applyPromoBtn').disabled = !e.target.value.trim();
-                });
-
-                document.getElementById('applyPromoBtn').addEventListener('click', () => {
-                    showNotification('Промокоды пока недоступны', 'info');
-                });
-
-                document.querySelectorAll('.modal-overlay').forEach(overlay => {
-                    overlay.addEventListener('click', (e) => {
-                        if (e.target === overlay) this.closeModal(overlay.id);
-                    });
-                });
-
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape') {
-                        document.querySelectorAll('.modal-overlay.active').forEach(m => this.closeModal(m.id));
-                    }
-                });
             },
 
             loadProducts() {
-                const cached = loadProductsCache();
-                if (cached && cached.length > 0) {
-                    state.products = cached;
-                    this.applyFilters();
-                    if (window.__finishSplash) window.__finishSplash();
-                }
-
                 database.ref('products').on('value', snapshot => {
-                    const data = snapshot.val();
-                    const products = [];
-                    if (data) {
-                        Object.keys(data).forEach(key => {
-                            products.push({ firebaseKey: key, ...data[key] });
+                    if (snapshot.exists()) {
+                        const products = [];
+                        snapshot.forEach(child => {
+                            products.push({
+                                ...child.val(),
+                                firebaseKey: child.key
+                            });
                         });
+                        state.products = products;
+                        saveProductsCache(products);
+                        
+                        if (state.currentPage === 'catalog') this.applyFilters();
+                        if (state.currentPage === 'search') this.performNewSearch(document.getElementById('newSearchInput').value);
+                    } else {
+                        state.products = [];
+                        if (state.currentPage === 'catalog') renderProducts([]);
                     }
-                    state.products = products;
-                    state.productsLoaded = true;
-                    saveProductsCache(products);
-                    this.applyFilters();
-                    if (window.__finishSplash) window.__finishSplash();
-                }, error => {
-                    console.error('Firebase error:', error);
-                    if (window.__finishSplash) window.__finishSplash();
                 });
             },
 
-            setupQuickSearch() {
-                const panel = document.getElementById('quickSearchPanel');
-                panel.innerHTML = QUICK_SEARCH_TERMS.map(term =>
-                    `<button class="quick-search-btn" data-term="${term}">${term}</button>`
-                ).join('');
+            // --- Новый поиск ---
+            performNewSearch(term) {
+                if (!term.trim()) {
+                    document.getElementById('newSearchGrid').innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <h3>Введите запрос</h3>
+                            <p>Начните вводить название или артикул</p>
+                        </div>
+                    `;
+                    document.getElementById('newFilterStats').classList.add('hidden');
+                    return;
+                }
 
-                panel.addEventListener('click', (e) => {
-                    const btn = e.target.closest('.quick-search-btn');
-                    if (!btn) return;
-                    const term = btn.dataset.term;
-                    document.getElementById('searchInput').value = term;
-                    this.performSearch(term);
-                });
+                const searchResult = advancedSearch(term, state.products);
+                
+                const statsEl = document.getElementById('newFilterStats');
+                const countEl = document.getElementById('newFilterStatsCount');
+                
+                if (searchResult.results.length > 0) {
+                    countEl.textContent = searchResult.results.length;
+                    statsEl.classList.remove('hidden');
+                } else {
+                    statsEl.classList.add('hidden');
+                }
+
+                renderProducts(searchResult.results, 'newSearchGrid');
+
+                if (searchResult.notFound) {
+                    showNotification(`Товар с артикулом ${term} не найден`, 'error');
+                }
+            },
+
+            clearNewSearch() {
+                document.getElementById('newSearchInput').value = '';
+                this.performNewSearch('');
+                showNotification('Поиск очищен', 'success');
             }
         };
 
+        // ==================== INIT & EVENTS ====================
         document.addEventListener('DOMContentLoaded', () => {
-            app.init();
-            window.app = app;
+            window.__finishSplash();
+
+            // Инициализация старого поиска
+            const searchInput = document.getElementById('searchInput');
+            const quickSearchPanel = document.getElementById('quickSearchPanel');
+            
+            searchInput.addEventListener('focus', () => {
+                quickSearchPanel.classList.add('visible');
+                if (quickSearchPanel.children.length === 0) {
+                    QUICK_SEARCH_TERMS.forEach(term => {
+                        const btn = document.createElement('button');
+                        btn.className = 'quick-search-btn';
+                        btn.textContent = term;
+                        btn.onclick = () => {
+                            searchInput.value = term;
+                            app.performSearch(term);
+                        };
+                        quickSearchPanel.appendChild(btn);
+                    });
+                }
+            });
+
+            document.getElementById('searchBtn').addEventListener('click', () => {
+                app.performSearch(searchInput.value);
+            });
+
+            document.getElementById('clearSearchBtn').addEventListener('click', () => {
+                app.clearSearch();
+            });
+
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') app.performSearch(searchInput.value);
+            });
+
+            // Инициализация нового поиска
+            const newSearchInput = document.getElementById('newSearchInput');
+            const newQuickSearchPanel = document.getElementById('newQuickSearchPanel');
+            
+            newSearchInput.addEventListener('focus', () => {
+                newQuickSearchPanel.classList.add('visible');
+                if (newQuickSearchPanel.children.length === 0) {
+                    QUICK_SEARCH_TERMS.forEach(term => {
+                        const btn = document.createElement('button');
+                        btn.className = 'quick-search-btn';
+                        btn.textContent = term;
+                        btn.onclick = () => {
+                            newSearchInput.value = term;
+                            app.performNewSearch(term);
+                        };
+                        newQuickSearchPanel.appendChild(btn);
+                    });
+                }
+            });
+
+            document.getElementById('newSearchBtn').addEventListener('click', () => {
+                app.performNewSearch(newSearchInput.value);
+            });
+
+            document.getElementById('newClearSearchBtn').addEventListener('click', () => {
+                app.clearNewSearch();
+            });
+
+            newSearchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') app.performNewSearch(newSearchInput.value);
+            });
+
+            // Кнопка поиска на меню
+            document.getElementById('globalSearchBtn').addEventListener('click', () => {
+                // Сбрасываем меню, так как поиск - это не пункт меню
+                document.querySelectorAll('#glassBar .nav-btn').forEach(btn => btn.classList.remove('active'));
+                app.switchPage('search', false);
+            });
+
+            // Фильтры каталога
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    state.currentFilter = tab.dataset.filter;
+                    app.applyFilters();
+                });
+            });
+
+            // Корзина
+            document.getElementById('checkoutBtn').addEventListener('click', () => {
+                app.openStockCheck();
+            });
+
+            // Логин
+            document.getElementById('visitorTab').addEventListener('click', () => {
+                document.getElementById('visitorTab').classList.add('active');
+                document.getElementById('adminTab').classList.remove('active');
+                document.getElementById('adminLoginForm').classList.add('hidden');
+                document.getElementById('visitorEnterBtn').classList.remove('hidden');
+            });
+
+            document.getElementById('adminTab').addEventListener('click', () => {
+                document.getElementById('adminTab').classList.add('active');
+                document.getElementById('visitorTab').classList.remove('active');
+                document.getElementById('adminLoginForm').classList.remove('hidden');
+                document.getElementById('visitorEnterBtn').classList.add('hidden');
+            });
+
+            document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const user = document.getElementById('adminUsername').value;
+                const pass = document.getElementById('adminPassword').value;
+                app.loginAsAdmin(user, pass);
+            });
+
+            document.getElementById('visitorEnterBtn').addEventListener('click', () => {
+                app.loginAsVisitor();
+            });
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                app.logout();
+            });
+
+            // Админка
+            document.getElementById('adminPanelToggle').addEventListener('click', () => {
+                document.getElementById('adminPanel').classList.toggle('active');
+            });
+
+            document.getElementById('productForm').addEventListener('submit', (e) => {
+                app.handleProductSubmit(e);
+            });
+
+            document.getElementById('clearFormBtn').addEventListener('click', () => {
+                app.resetProductForm();
+            });
+
+            document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                app.resetProductForm();
+                document.getElementById('adminPanel').classList.remove('active');
+            });
+
+            document.getElementById('copyOrderNumberBtn').addEventListener('click', () => {
+                app.copyOrderNumber();
+            });
+
+            app.setupStatusModal();
+
+            // Скролл
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+                if (window.innerHeight + window.scrollY < document.body.offsetHeight - 300) {
+                    scrollBottomBtn.classList.add('visible');
+                } else {
+                    scrollBottomBtn.classList.remove('visible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            scrollBottomBtn.addEventListener('click', () => {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            });
+
+            // Восстановление сессии
+            if (state.isLoggedIn) {
+                app.showMainApp();
+            } else {
+                app.showLoginPanel();
+            }
         });
 
-        window.app = app;
+        // Пересчет меню при ресайзе
+        window.addEventListener('resize', () => {
+            if (state.isLoggedIn) {
+                setTimeout(() => updateMenuLens(menuActiveIdx, false), 100);
+            }
+        });
     </script>
 </body>
 </html>
