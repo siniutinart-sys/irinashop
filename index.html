@@ -84,6 +84,7 @@
         /* ==================== ANIMATIONS ==================== */
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
         @keyframes scaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
         @keyframes spin { to { transform: rotate(360deg); } }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
@@ -838,7 +839,7 @@
 
         .progress-line.done { background: var(--primary-dark); }
 
-        /* ==================== MODALS ==================== */
+        /* ==================== MODALS (BOTTOM SHEETS) ==================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -846,10 +847,10 @@
             -webkit-backdrop-filter: blur(8px);
             backdrop-filter: blur(8px);
             display: none;
-            align-items: center;
+            align-items: flex-end; /* Прижимаем к низу */
             justify-content: center;
             z-index: 2000;
-            padding: 16px;
+            padding: 0; /* Убираем отступы, чтобы панель прилегала к краям */
         }
 
         .modal-overlay.active { display: flex; }
@@ -857,39 +858,54 @@
         .modal {
             position: relative;
             background: #fff;
-            border-radius: var(--radius-2xl);
-            max-width: 500px;
+            border-radius: 28px 28px 0 0; /* Закругляем только верхние углы */
             width: 100%;
-            max-height: 90vh;
+            max-width: 600px; /* Ограничиваем ширину на ПК */
+            max-height: 92vh;
             overflow-y: auto;
-            animation: scaleIn 0.4s var(--spring);
-            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; /* Анимация выезда снизу */
+            box-shadow: 0 -10px 40px rgba(15, 23, 42, 0.15);
+            padding-bottom: env(safe-area-inset-bottom); /* Отступ для iPhone */
+        }
+
+        /* Ручка для свайпа */
+        .modal::before {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 5px;
+            background: var(--gray-300);
+            border-radius: 10px;
+            margin: 12px auto;
         }
 
         .modal-header {
-            padding: 20px 24px;
-            border-bottom: 1px solid var(--gray-200);
+            padding: 8px 24px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
-        .modal-title { font-size: 18px; font-weight: 700; color: var(--gray-800); }
+        .modal-title { font-size: 20px; font-weight: 800; color: var(--gray-800); }
 
         .modal-close {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
             border: none;
             background: var(--gray-100);
-            color: var(--gray-600);
+            color: var(--gray-500);
+            font-size: 18px;
             cursor: pointer;
             transition: all 0.2s var(--ease-ios);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .modal-close:hover { background: var(--gray-200); }
+        .modal-close:hover { background: var(--gray-200); color: var(--gray-700); }
 
-        .modal-body { padding: 24px; }
+        .modal-body { padding: 0 24px 32px; }
 
         .status-buttons { display: grid; gap: 10px; }
 
@@ -930,7 +946,8 @@
         .stock-item-name { font-weight: 600; color: var(--gray-800); }
         .stock-item-reason { font-size: 13px; color: var(--danger); }
 
-        .image-modal .modal { max-width: 90vw; max-height: 90vh; background: transparent; }
+        .image-modal .modal { max-width: 90vw; max-height: 90vh; background: transparent; padding: 0; border-radius: 20px; box-shadow: none; }
+        .image-modal .modal::before { display: none; }
         .image-modal .modal-body { padding: 0; }
 
         .image-modal img {
@@ -939,18 +956,19 @@
             max-height: 85vh;
             object-fit: contain;
             border-radius: var(--radius-lg);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
         }
 
         .image-modal .modal-close {
             position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.5);
+            top: -40px;
+            right: 0;
+            background: rgba(255,255,255,0.2);
             color: #fff;
+            width: 36px;
+            height: 36px;
         }
 
-        .success-icon { font-size: 64px; color: var(--success); margin-bottom: 20px; filter: drop-shadow(0 8px 22px rgba(48,209,88,0.4)); }
+        .success-icon { font-size: 64px; color: var(--primary); margin-bottom: 20px; }
         .order-number-large { font-size: 36px; font-weight: 800; color: var(--primary); margin: 16px 0; }
 
         /* ==================== SPLASH ==================== */
@@ -1322,7 +1340,7 @@
             .cart-item { flex-wrap: wrap; }
             .cart-item-details { flex-direction: column; align-items: flex-start; width: 100%; }
             .price-breakdown { flex-direction: column; gap: 4px; }
-            .modal { max-width: 100%; margin: 16px; }
+            .modal { max-width: 100%; }
             .notification-container { left: 16px; right: 16px; max-width: none; }
             .scroll-buttons { right: 12px; bottom: 120px; }
             .scroll-btn { width: 44px; height: 44px; font-size: 15px; }
@@ -1657,7 +1675,7 @@
         </button>
     </div>
 
-    <!-- ==================== MODALS ==================== -->
+    <!-- ==================== MODALS (BOTTOM SHEETS) ==================== -->
     <div class="modal-overlay" id="statusModal">
         <div class="modal">
             <div class="modal-header">
@@ -1686,7 +1704,7 @@
     </div>
 
     <div class="modal-overlay" id="stockCheckModal">
-        <div class="modal" style="max-width: 600px;">
+        <div class="modal">
             <div class="modal-header">
                 <h3 class="modal-title">Проверка наличия</h3>
                 <button class="modal-close" onclick="app.closeModal('stockCheckModal')">
@@ -1704,10 +1722,10 @@
     </div>
 
     <div class="modal-overlay image-modal" id="imageModal">
-        <button class="modal-close" style="position: absolute;" onclick="app.closeModal('imageModal')">
+        <button class="modal-close" style="position: absolute; top: 20px; right: 20px;" onclick="app.closeModal('imageModal')">
             <i class="fas fa-times"></i>
         </button>
-        <div class="modal" style="background: transparent; max-width: none;">
+        <div class="modal" style="background: transparent; max-width: none; border-radius: 0; box-shadow: none;">
             <div class="modal-body">
                 <img id="fullscreenImage" src="" alt="">
             </div>
@@ -1716,20 +1734,20 @@
 
     <div class="modal-overlay" id="orderSuccessModal">
         <div class="modal">
-            <div class="modal-body text-center py-5">
-                <div class="success-icon">
-                    <i class="fas fa-check-circle"></i>
+            <div class="modal-body text-center" style="padding-top: 20px;">
+                <div class="success-icon" style="width: 80px; height: 80px; background: #eef6ff; border-radius: 24px; display: inline-flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                    <i class="fas fa-check-circle" style="font-size: 40px;"></i>
                 </div>
-                <h2 style="color: var(--primary); margin-bottom: 16px;">Заказ создан!</h2>
-                <p>Ваш номер заказа:</p>
-                <div class="order-number-large" id="successOrderNumber"></div>
-                <p style="color: var(--warning); margin-bottom: 20px;">
-                    ⚠️ Сохраните этот номер для отслеживания!
+                <h2 style="color: var(--gray-900); font-weight: 800; font-size: 28px; margin-bottom: 8px;">Заказ создан!</h2>
+                <p style="color: var(--gray-500); font-size: 15px;">Ваш номер заказа:</p>
+                <div class="order-number-large" id="successOrderNumber" style="font-size: 48px; margin: 12px 0 20px;"></div>
+                <p style="color: var(--warning-dark); font-weight: 600; font-size: 14px; margin-bottom: 24px; line-height: 1.4;">
+                    Сохраните этот номер для отслеживания<br>статуса сборки
                 </p>
-                <button class="btn btn-primary btn-block mb-2" id="copyOrderNumberBtn">
-                    <i class="fas fa-copy"></i> Скопировать номер
+                <button class="btn btn-primary btn-block mb-3" id="copyOrderNumberBtn" style="border-radius: 16px; padding: 16px;">
+                    <i class="far fa-copy"></i> Скопировать номер
                 </button>
-                <button class="btn btn-outline btn-block" onclick="app.closeModal('orderSuccessModal')">
+                <button class="btn btn-outline btn-block" onclick="app.closeModal('orderSuccessModal')" style="border-radius: 16px; padding: 16px;">
                     <i class="fas fa-check"></i> Закрыть
                 </button>
             </div>
@@ -2451,7 +2469,7 @@
             menuActiveIdx = index;
             
             const pageId = visibleBtns[index].dataset.page;
-            app.switchPage(pageId, false); // false = don't update menu (already updated)
+            app.switchPage(pageId, false);
         }
 
         function onMenuStart(x) {
@@ -2508,7 +2526,6 @@
             window.addEventListener('touchmove', e => onMenuMove(e.touches[0].clientX), { passive: true });
             window.addEventListener('touchend', e => { onMenuEnd(e.changedTouches[0].clientX); });
 
-            // Обработка прямых кликов по кнопкам (если не было драга)
             navBtns.forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     if (menuDragged) return;
@@ -2758,12 +2775,12 @@
                 if (state.availableItems.length > 0) {
                     html += `
                         <div class="stock-check-section">
-                            <div class="stock-check-title" style="color: var(--success);">
+                            <div class="stock-check-title" style="color: var(--primary);">
                                 <i class="fas fa-check-circle"></i> Доступные товары
                             </div>
                             <div class="stock-check-list">
                                 ${state.availableItems.map(item => `
-                                    <div class="stock-item">
+                                    <div class="stock-item" style="background: #f9fafb; border: 1px solid var(--gray-200);">
                                         <img src="${item.image}" class="stock-item-image" loading="lazy"
                                              onclick="app.openImage('${item.image}', '${escapeHtml(item.name)}')">
                                         <div class="stock-item-info">
@@ -2780,18 +2797,18 @@
                         </div>
 
                         <div style="background: var(--primary);
-                                    color: white; padding: 16px; border-radius: 14px; margin: 16px 0; text-align: center;
+                                    color: white; padding: 20px; border-radius: 16px; margin: 24px 0; text-align: center;
                                     box-shadow: 0 10px 26px rgba(10,132,255,0.3);">
-                            <span style="font-size: 18px; font-weight: 700;">
+                            <span style="font-size: 20px; font-weight: 800;">
                                 Итого к оплате: ${formatPrice(total)} ₽
                             </span>
                         </div>
 
-                        <div style="display: flex; gap: 12px;">
-                            <button class="btn btn-success flex-1" onclick="app.createOrder()">
+                        <div style="display: flex; gap: 12px; margin-top: 16px;">
+                            <button class="btn btn-primary flex-1" onclick="app.createOrder()" style="border-radius: 16px; padding: 16px;">
                                 <i class="fas fa-check"></i> Продолжить
                             </button>
-                            <button class="btn btn-outline flex-1" onclick="app.closeModal('stockCheckModal')">
+                            <button class="btn btn-outline flex-1" onclick="app.closeModal('stockCheckModal')" style="border-radius: 16px; padding: 16px;">
                                 <i class="fas fa-times"></i> Отмена
                             </button>
                         </div>
@@ -2801,7 +2818,7 @@
                         <div class="text-center py-4">
                             <i class="fas fa-sad-tear" style="font-size: 48px; color: var(--gray-400);"></i>
                             <p class="mt-3">Нет доступных товаров для заказа</p>
-                            <button class="btn btn-outline mt-3" onclick="app.closeModal('stockCheckModal')">
+                            <button class="btn btn-outline mt-3" onclick="app.closeModal('stockCheckModal')" style="border-radius: 16px; padding: 16px;">
                                 Вернуться в корзину
                             </button>
                         </div>
@@ -3153,14 +3170,12 @@
                 document.getElementById('displayUserName').textContent = state.isAdmin ? 'Администратор' : 'Гость';
                 document.getElementById('adminPanelToggle').classList.toggle('hidden', !state.isAdmin);
                 
-                // Обновляем меню админа
                 const adminOrdersNav = document.getElementById('adminOrdersNav');
                 if (adminOrdersNav) {
                     adminOrdersNav.classList.toggle('hidden', !state.isAdmin);
                     glassBar.dataset.count = state.isAdmin ? "4" : "3";
                 }
 
-                // Сброс меню в начальное состояние
                 setTimeout(() => updateMenuLens(0, false), 100);
 
                 this.switchPage('catalog', false);
@@ -3190,7 +3205,6 @@
                 });
             },
 
-            // --- Новый поиск ---
             performNewSearch(term) {
                 if (!term.trim()) {
                     document.getElementById('newSearchGrid').innerHTML = `
@@ -3300,7 +3314,6 @@
 
             // Кнопка поиска на меню
             document.getElementById('globalSearchBtn').addEventListener('click', () => {
-                // Сбрасываем меню, так как поиск - это не пункт меню
                 document.querySelectorAll('#glassBar .nav-btn').forEach(btn => btn.classList.remove('active'));
                 app.switchPage('search', false);
             });
