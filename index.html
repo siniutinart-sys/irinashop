@@ -256,7 +256,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','SF Pro Display',sans-
 .bottom-dock{position:fixed;left:0;right:0;bottom:18px;z-index:1000;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 16px;transition:transform 0.3s,opacity 0.3s}
 .glass-bar{position:relative;width:100%;max-width:340px;height:66px;border-radius:999px;background:rgba(255,255,255,0.32);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,0.75);box-shadow:0 15px 35px rgba(0,0,0,0.15),inset 0 1.5px 1px rgba(255,255,255,0.95);display:flex;align-items:center;padding:5px;touch-action:none;cursor:grab}
 .glass-bar:active{cursor:grabbing}
-.glass-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc(25% - 2.5px);border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.18) 100%);border:1px solid rgba(255,255,255,0.95);box-shadow:0 6px 16px rgba(0,0,0,0.14),inset 0 2px 3px rgba(255,255,255,1);pointer-events:none;z-index:1;transition:transform 0.35s cubic-bezier(0.22,1.2,0.36,1)}
+.glass-lens{position:absolute;top:5px;bottom:5px;left:5px;width:calc(25% - 2.5px);border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.18) 100%);border:1px solid rgba(255,255,255,0.95);box-shadow:0 6px 16px rgba(0,0,0,0.14),inset 0 2px 3px rgba(255,255,255,1);pointer-events:none;z-index:1;transition:transform 0.35s cubic-bezier(0.22,1.2,0.36,1),opacity 0.25s ease}
 .glass-bar[data-count="3"] .glass-lens{width:calc(33.333% - 3.333px)}
 .glass-bar[data-count="4"] .glass-lens{width:calc(25% - 2.5px)}
 .nav-btn{position:relative;z-index:2;flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:rgba(20,20,28,0.72);transition:color 0.2s ease,transform 0.25s ease;border:none;background:transparent;cursor:pointer}
@@ -292,6 +292,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','SF Pro Display',sans-
 .mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}
 .flex{display:flex}.flex-1{flex:1}
 .hidden{display:none!important}
+/* Компактный счётчик в карточке каталога — как в корзине */
+.catalog-stepper--compact{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:3px;border-radius:12px;background:#f3f4f6;border:1px solid var(--gray-200)}
+.catalog-stepper--compact .cart-stepper-btn{width:32px;height:32px;border-radius:8px}
+.catalog-stepper--compact .cart-stepper-value{min-width:20px;font-size:15px;color:var(--gray-800)}
 @media(max-width:768px){
 .container{padding:12px}
 .header-content{flex-direction:column;text-align:center}
@@ -518,10 +522,14 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','SF Pro Display',sans-
     <div class="modal">
         <div class="modal-header"><h3 class="modal-title">Как вас зовут?</h3><button class="modal-close" onclick="app.closeModal('nameModal')"><i class="fas fa-times"></i></button></div>
         <div class="name-modal-body">
-            <p class="name-hint">Введите имя и число через пробел. Тире не обязательно — можно ввести и без него.</p>
-            <input type="text" class="name-input" id="customerNameInput" placeholder="Артм 29-23" autocomplete="off" maxlength="40">
+            <p class="name-hint">
+                Введите <strong>имя</strong> и <strong>4 цифры</strong> через пробел.<br>
+                <strong>4 цифры — это последние 4 цифры номера телефона клиента.</strong><br>
+                Тире не обязательно — можно ввести и без него.
+            </p>
+            <input type="text" class="name-input" id="customerNameInput" placeholder="Артём 29-23" autocomplete="off" maxlength="40">
             <div class="name-error" id="nameError"></div>
-            <span class="name-example"><i class="fas fa-lightbulb"></i> Пример: Артм 29-23</span>
+            <span class="name-example"><i class="fas fa-lightbulb"></i> Пример: Артём 29-23</span>
         </div>
         <div class="modal-footer">
             <button class="btn btn-outline" onclick="app.closeModal('nameModal')"><i class="fas fa-times"></i> Отмена</button>
@@ -761,10 +769,10 @@ function renderProducts(productsToRender, gridId){
             if(isAvailable){
                 if(cartItem){
                     const maxReached = product.quantity !== null && cartItem.quantity >= product.quantity;
-                    actions = '<div class="catalog-stepper">'
-                        + '<button class="catalog-stepper-btn" onclick="app.updateQuantity(\'' + product.firebaseKey + '\', -1)"><i class="fas fa-minus"></i></button>'
-                        + '<span class="catalog-stepper-value">' + cartItem.quantity + '</span>'
-                        + '<button class="catalog-stepper-btn" onclick="app.updateQuantity(\'' + product.firebaseKey + '\', 1)"' + (maxReached ? ' disabled' : '') + '><i class="fas fa-plus"></i></button>'
+                    actions = '<div class="catalog-stepper catalog-stepper--compact">'
+                        + '<button class="cart-stepper-btn" onclick="app.updateQuantity(\'' + product.firebaseKey + '\', -1)"><i class="fas fa-minus"></i></button>'
+                        + '<span class="cart-stepper-value">' + cartItem.quantity + '</span>'
+                        + '<button class="cart-stepper-btn" onclick="app.updateQuantity(\'' + product.firebaseKey + '\', 1)"' + (maxReached ? ' disabled' : '') + '><i class="fas fa-plus"></i></button>'
                         + '</div>';
                 } else {
                     actions = '<button class="add-to-cart-btn" onclick="app.addToCart(\'' + product.firebaseKey + '\')"><i class="fas fa-cart-plus"></i> В корзину</button>';
@@ -975,15 +983,19 @@ if(glassBar){
 // ==================== NAME VALIDATION ====================
 function validateCustomerName(raw){
     const value = (raw || '').trim();
-    if(value.length < 2) return { ok:false, error:'Введите имя и число (например, Артм 29-23)' };
+    if(value.length < 2) return { ok:false, error:'Введите имя и 4 цифры телефона (например, Артём 29-23)' };
+
     const cleaned = value.replace(/-/g, ' ');
     const parts = cleaned.split(/\s+/).filter(Boolean);
-    if(parts.length < 2) return { ok:false, error:'Нужно имя и число через пробел, например: Артм 29-23' };
+    if(parts.length < 2) return { ok:false, error:'Нужно имя и 4 цифры через пробел, например: Артём 29-23' };
+
     const namePart = parts[0];
-    const numberPart = parts.slice(1).join('');
+    const numberPart = parts.slice(1).join('').replace(/\D/g, '');
+
     if(!/^[A-Za-zА-Яа-яЁё]+$/.test(namePart)) return { ok:false, error:'Имя должно состоять только из букв' };
-    if(!/^\d+$/.test(numberPart)) return { ok:false, error:'После имени должно быть число (цифры)' };
-    return { ok:true, value: namePart + ' ' + numberPart, display: value };
+    if(numberPart.length !== 4) return { ok:false, error:'Нужно ровно 4 цифры — последние 4 цифры телефона клиента' };
+
+    return { ok:true, value: namePart + ' ' + numberPart, display: namePart + ' ' + numberPart };
 }
 
 // ==================== APP (глобально, чтобы onclick работал) ====================
@@ -993,11 +1005,18 @@ window.app = {
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         const target = document.getElementById(page + 'Page');
         if(target) target.classList.add('active');
-        if(updateMenu){
-            const visible = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
-            const idx = visible.findIndex(b => b.dataset.page === page);
-            if(idx !== -1) updateMenuLens(idx, true);
+
+        const visible = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+        const idx = visible.findIndex(b => b.dataset.page === page);
+
+        if(page === 'search' || idx === -1){
+            visible.forEach(b => b.classList.remove('active'));
+            if(glassLens) glassLens.style.opacity = '0';
+        } else {
+            if(glassLens) glassLens.style.opacity = '1';
+            if(updateMenu) updateMenuLens(idx, true);
         }
+
         state.currentPage = page;
         if(page === 'cart') renderCart();
         else if(page === 'orders') this.loadUserOrders();
@@ -1065,7 +1084,9 @@ window.app = {
         state.cart = state.cart.filter(i => i.id !== productId);
         saveCart();
         updateCartBadge();
-        renderCart();
+        if(state.currentPage === 'cart') renderCart();
+        else if(state.currentPage === 'search') applyNewSearch();
+        else applyFilters();
         showNotification('Товар удален', 'success');
     },
 
@@ -1080,14 +1101,14 @@ window.app = {
         }
         if(newQty <= 0){
             this.removeFromCart(productId);
-        } else {
-            item.quantity = newQty;
-            saveCart();
-            updateCartBadge();
-            if(state.currentPage === 'cart') renderCart();
-            else if(state.currentPage === 'search') applyNewSearch();
-            else applyFilters();
+            return;
         }
+        item.quantity = newQty;
+        saveCart();
+        updateCartBadge();
+        if(state.currentPage === 'cart') renderCart();
+        else if(state.currentPage === 'search') applyNewSearch();
+        else applyFilters();
     },
 
     openStockCheck: function(){
@@ -1443,7 +1464,6 @@ function loadProducts(){
         if(state.currentPage === 'cart') renderCart();
     }, error => {
         console.error('Firebase read error:', error);
-        // Кэш уже показан — ничего не делаем
     });
 }
 
@@ -1496,12 +1516,26 @@ function setupAuth(){
         enterApp();
     });
 
+    logoutBtn.addEventListener('click', () => {
+        state.isLoggedIn = false;
+        state.isAdmin = false;
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('isAdmin');
+        mainApp.classList.add('hidden');
+        bottomDock.classList.add('hidden');
+        loginPanel.classList.remove('hidden');
+        document.getElementById('adminPanel').classList.remove('active');
+    });
+
+    adminPanelToggle.addEventListener('click', () => {
+        document.getElementById('adminPanel').classList.toggle('active');
+    });
+
     function enterApp(){
         loginPanel.classList.add('hidden');
         mainApp.classList.remove('hidden');
         bottomDock.classList.remove('hidden');
         displayUserName.textContent = state.isAdmin ? 'Администратор' : 'Гость';
-
         if(state.isAdmin){
             adminPanelToggle.classList.remove('hidden');
             document.getElementById('adminOrdersNav').classList.remove('hidden');
@@ -1511,36 +1545,18 @@ function setupAuth(){
             document.getElementById('adminOrdersNav').classList.add('hidden');
             document.getElementById('glassBar').setAttribute('data-count', '3');
         }
-
-        updateCartBadge();
+        window.__finishSplash && window.__finishSplash();
         applyFilters();
-        app.setupStatusModal();
+        updateCartBadge();
     }
 
-    adminPanelToggle.addEventListener('click', () => {
-        document.getElementById('adminPanel').classList.toggle('active');
-    });
-
-    logoutBtn.addEventListener('click', () => {
-        localStorage.removeItem('isLoggedIn');
-        localStorage.removeItem('isAdmin');
-        state.isLoggedIn = false;
-        state.isAdmin = false;
-        mainApp.classList.add('hidden');
-        bottomDock.classList.add('hidden');
-        loginPanel.classList.remove('hidden');
-        document.getElementById('adminPanel').classList.remove('active');
-    });
-
-    if(state.isLoggedIn) enterApp();
-
-    database.ref('products').once('value').then(()=>{
-        if(window.__finishSplash) window.__finishSplash();
-    }).catch(()=>{
-        if(window.__finishSplash) window.__finishSplash();
-    });
+    // Автовход, если уже залогинен
+    if(state.isLoggedIn){
+        enterApp();
+    }
 }
 
+// ==================== PRODUCT FORM ====================
 function setupProductForm(){
     const form = document.getElementById('productForm');
     const clearBtn = document.getElementById('clearFormBtn');
@@ -1548,7 +1564,7 @@ function setupProductForm(){
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        if(!state.isAdmin) return;
+        if(!state.isAdmin){ showNotification('Доступно только администратору', 'error'); return; }
         const name = document.getElementById('productName').value.trim();
         const price = Number(document.getElementById('productPrice').value);
         const description = document.getElementById('productDescription').value.trim();
@@ -1556,17 +1572,22 @@ function setupProductForm(){
         const status = document.getElementById('productStatus').value;
         const qtyRaw = document.getElementById('productQuantity').value;
         const quantity = qtyRaw === '' ? null : Number(qtyRaw);
-        if(!name || !price || !description || !image){ showNotification('Заполните все поля', 'error'); return; }
 
-        if(state.editingProductId){
-            database.ref('products/' + state.editingProductId).update({ name, price, description, image, status, quantity })
+        if(!name || !price || !description || !image){ showNotification('Заполните все обязательные поля', 'error'); return; }
+
+        const editingId = document.getElementById('editingProductId').value;
+        if(editingId){
+            database.ref('products/' + editingId).update({ name, price, description, image, status, quantity })
                 .then(()=>{ showNotification('Товар обновлен', 'success'); resetForm(); })
-                .catch(()=>showNotification('Ошибка обновления', 'error'));
+                .catch(()=>showNotification('Ошибка сохранения', 'error'));
         } else {
-            const skus = collectSkus(state.products);
-            const sku = generateSku(skus);
-            const newProduct = { name, price, description, image, status, quantity, sku, createdAt: new Date().toLocaleString('ru-RU') };
-            database.ref('products').push(newProduct)
+            const existingSkus = collectSkus(state.products);
+            const sku = generateSku(existingSkus);
+            const product = {
+                name, price, description, image, status, quantity, sku,
+                createdAt: new Date().toLocaleString('ru-RU')
+            };
+            database.ref('products').push(product)
                 .then(()=>{ showNotification('Товар добавлен', 'success'); resetForm(); })
                 .catch(()=>showNotification('Ошибка добавления', 'error'));
         }
@@ -1574,61 +1595,45 @@ function setupProductForm(){
 
     function resetForm(){
         form.reset();
-        state.editingProductId = null;
         document.getElementById('editingProductId').value = '';
+        state.editingProductId = null;
         document.getElementById('adminFormTitle').textContent = 'Добавить товар';
         document.getElementById('submitProductBtn').innerHTML = '<i class="fas fa-plus"></i> Добавить товар';
         cancelEditBtn.classList.add('hidden');
     }
+
     clearBtn.addEventListener('click', resetForm);
     cancelEditBtn.addEventListener('click', resetForm);
 }
 
-function setupNameModal(){
-    const input = document.getElementById('customerNameInput');
-    const btn = document.getElementById('confirmNameBtn');
-    btn.addEventListener('click', ()=>app.confirmNameAndCreate());
-    input.addEventListener('keydown', (e)=>{
-        if(e.key === 'Enter'){ e.preventDefault(); app.confirmNameAndCreate(); }
-    });
-    input.addEventListener('input', ()=>{
-        input.classList.remove('invalid');
-        document.getElementById('nameError').textContent = '';
-    });
-}
-
-function setupCopyOrderNumber(){
-    const btn = document.getElementById('copyOrderNumberBtn');
-    btn.addEventListener('click', ()=>{
-        const num = document.getElementById('successOrderNumber').textContent;
-        if(!num) return;
-        if(navigator.clipboard){
-            navigator.clipboard.writeText(num).then(()=>showNotification('Номер скопирован', 'success'));
-        } else {
-            const ta = document.createElement('textarea');
-            ta.value = num; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-            showNotification('Номер скопирован', 'success');
-        }
-    });
-}
-
-function setupGlobalSearchBtn(){
-    document.getElementById('globalSearchBtn').addEventListener('click', ()=>{
-        app.switchPage('search');
-    });
-}
-
-// ==================== BOOT ====================
-document.addEventListener('DOMContentLoaded', ()=>{
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded', () => {
     setupAuth();
     setupProductForm();
+    app.setupStatusModal();
     setupSearchUI();
     setupScrollButtons();
-    setupNameModal();
-    setupCopyOrderNumber();
-    setupGlobalSearchBtn();
+
+    // подтверждение имени
+    const confirmNameBtn = document.getElementById('confirmNameBtn');
+    if(confirmNameBtn) confirmNameBtn.addEventListener('click', () => app.confirmNameAndCreate());
+    const nameInput = document.getElementById('customerNameInput');
+    if(nameInput) nameInput.addEventListener('keydown', e => {
+        if(e.key === 'Enter') app.confirmNameAndCreate();
+    });
+
+    // копирование номера заказа
+    const copyOrderBtn = document.getElementById('copyOrderNumberBtn');
+    if(copyOrderBtn) copyOrderBtn.addEventListener('click', () => {
+        const num = document.getElementById('successOrderNumber').textContent;
+        if(navigator.clipboard) navigator.clipboard.writeText(num).then(()=>showNotification('Номер скопирован','success'));
+    });
+
+    // глобальный поиск
+    const globalSearchBtn = document.getElementById('globalSearchBtn');
+    if(globalSearchBtn) globalSearchBtn.addEventListener('click', () => app.switchPage('search'));
+
     loadProducts();
-    updateCartBadge();
 });
 </script>
 </body>
