@@ -523,9 +523,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Inter','SF Pro Display',sans-
         <div class="modal-header"><h3 class="modal-title">Как вас зовут?</h3><button class="modal-close" onclick="app.closeModal('nameModal')"><i class="fas fa-times"></i></button></div>
         <div class="name-modal-body">
             <p class="name-hint">
-                Напишите <strong>имя</strong> и <strong>4 последних цифры вашего номера телефона</strong>.<br>
-                <strong>4 цифры — это последние 4 цифры номера телефона клиента.</strong><br>
-                Тире не обязательно — можно ввести и без него.
+                Напишите имя и 4 последних цифры вашего номера телефона. Тире не обязательно.
             </p>
             <input type="text" class="name-input" id="customerNameInput" placeholder="Артём 29-23" autocomplete="off" maxlength="40">
             <div class="name-error" id="nameError"></div>
@@ -916,7 +914,7 @@ function renderAdminOrders(orders){
     }).join('');
 }
 
-// ==================== GLASS MENU ====================
+// ==================== GLASS MENU (как в исходнике, без изменений) ====================
 const glassBar = document.getElementById('glassBar');
 const glassLens = document.getElementById('glassLens');
 const navBtns = document.querySelectorAll('#glassBar .nav-btn');
@@ -998,7 +996,7 @@ function validateCustomerName(raw){
     return { ok:true, value: namePart + ' ' + numberPart, display: namePart + ' ' + numberPart };
 }
 
-// ==================== APP (глобально, чтобы onclick работал) ====================
+// ==================== APP ====================
 window.app = {
     switchPage: function(page, updateMenu){
         if(updateMenu === undefined) updateMenu = true;
