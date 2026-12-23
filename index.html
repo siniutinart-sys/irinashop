@@ -914,16 +914,28 @@ function renderAdminOrders(orders){
     }).join('');
 }
 
-// ==================== GLASS MENU (как в исходнике, без изменений) ====================
+// ==================== GLASS MENU ====================
 const glassBar = document.getElementById('glassBar');
 const glassLens = document.getElementById('glassLens');
 const navBtns = document.querySelectorAll('#glassBar .nav-btn');
 let menuActiveIdx = 0, isMenuDown = false, menuDragged = false, menuStartX = 0, menuCurrentX = 0, menuStartLensX = 0;
 
-function getMenuStep(){ const v = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'); return (glassBar.clientWidth - 10) / v.length; }
+function getVisibleNavBtns(){
+    return Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+}
+function syncGlassBarCount(){
+    if(!glassBar) return;
+    const count = getVisibleNavBtns().length;
+    glassBar.setAttribute('data-count', String(count));
+}
+function getMenuStep(){
+    const v = getVisibleNavBtns();
+    return (glassBar.clientWidth - 10) / Math.max(1, v.length);
+}
 function updateMenuLens(index, animate){
-    const visible = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+    const visible = getVisibleNavBtns();
     if(index < 0 || index >= visible.length) return;
+    syncGlassBarCount();
     menuCurrentX = index * getMenuStep();
     glassLens.style.transition = animate ? 'transform 0.35s cubic-bezier(0.22,1.2,0.36,1)' : 'none';
     glassLens.style.transform = 'translateX(' + menuCurrentX + 'px)';
@@ -938,12 +950,12 @@ function onMenuMove(x){
     if(Math.abs(dx) > 4) menuDragged = true;
     if(menuDragged){
         const step = getMenuStep();
-        const visible = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length;
+        const visible = getVisibleNavBtns().length;
         menuCurrentX = Math.max(0, Math.min(step * (visible - 1), menuStartLensX + dx));
         glassLens.style.transition = 'none';
         glassLens.style.transform = 'translateX(' + menuCurrentX + 'px) scale(1.06)';
         const newIdx = Math.round(menuCurrentX / step);
-        Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)')).forEach((btn, i) => btn.classList.toggle('active', i === newIdx));
+        getVisibleNavBtns().forEach((btn, i) => btn.classList.toggle('active', i === newIdx));
     }
 }
 function onMenuEnd(x){
@@ -951,13 +963,13 @@ function onMenuEnd(x){
     isMenuDown = false;
     if(menuDragged){
         const step = getMenuStep();
-        const target = Math.max(0, Math.min(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length - 1, Math.round(menuCurrentX / step)));
+        const target = Math.max(0, Math.min(getVisibleNavBtns().length - 1, Math.round(menuCurrentX / step)));
         updateMenuLens(target, true);
     } else {
         const rect = glassBar.getBoundingClientRect();
         const step = getMenuStep();
         const target = Math.floor((x - rect.left - 5) / step);
-        const maxIdx = document.querySelectorAll('#glassBar .nav-btn:not(.hidden)').length - 1;
+        const maxIdx = getVisibleNavBtns().length - 1;
         updateMenuLens(Math.max(0, Math.min(maxIdx, target)), true);
     }
 }
@@ -971,12 +983,27 @@ if(glassBar){
     navBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             if(menuDragged) return;
-            const visible = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+            const visible = getVisibleNavBtns();
             const idx = visible.indexOf(btn);
             if(idx !== -1) updateMenuLens(idx, true);
         });
     });
 }
+
+// Мобильная правка: пересчёт линзы при изменении размера/ориентации и показе меню
+function refreshMenuLens(){
+    if(!glassBar) return;
+    syncGlassBarCount();
+    const visible = getVisibleNavBtns();
+    const activeIdx = visible.findIndex(b => b.classList.contains('active'));
+    const idx = activeIdx === -1 ? Math.min(menuActiveIdx, visible.length - 1) : activeIdx;
+    if(idx < 0) return;
+    updateMenuLens(idx, false);
+    // Доп. кадр — чтобы clientWidth успел обновиться после показа/ресайза
+    requestAnimationFrame(()=>{ if(getVisibleNavBtns().length) updateMenuLens(idx, false); });
+}
+window.addEventListener('resize', ()=>{ if(!document.getElementById('bottomDock').classList.contains('hidden')) refreshMenuLens(); });
+window.addEventListener('orientationchange', ()=>{ setTimeout(()=>{ if(!document.getElementById('bottomDock').classList.contains('hidden')) refreshMenuLens(); }, 250); });
 
 // ==================== NAME VALIDATION ====================
 function validateCustomerName(raw){
@@ -1004,7 +1031,7 @@ window.app = {
         const target = document.getElementById(page + 'Page');
         if(target) target.classList.add('active');
 
-        const visible = Array.from(document.querySelectorAll('#glassBar .nav-btn:not(.hidden)'));
+        const visible = getVisibleNavBtns();
         const idx = visible.findIndex(b => b.dataset.page === page);
 
         if(page === 'search' || idx === -1){
@@ -1533,6 +1560,11 @@ function enterApp(){
     updateCartBadge();
     applyFilters();
     if(window.__finishSplash) window.__finishSplash();
+
+    // Мобильная правка: после показа меню пересчитать линзу
+    syncGlassBarCount();
+    setTimeout(refreshMenuLens, 50);
+    setTimeout(refreshMenuLens, 350);
 }
 
 // ==================== ADMIN PANEL ====================
